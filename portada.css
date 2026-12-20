@@ -74,6 +74,11 @@ input::-moz-range-thumb{background:var(--ink);border:6px solid var(--sun);border
 .about p+p{margin-top:12px}
 .about a,.story a,footer button{text-decoration:underline;text-underline-offset:4px}
 footer{padding:25px 0 36px;border-top:1px solid var(--line);font-size:.94rem;font-weight:600;gap:12px}
+footer.wrap{align-items:flex-start;flex-wrap:wrap}
+#privacy{max-width:65ch;margin:0;padding:0;border:0}
+#privacy summary{text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#privacy p{margin:0 0 12px;font-weight:450}
+footer>a{min-height:44px}
 #filters{margin:18px 0 24px;gap:8px;flex-wrap:wrap}
 #filters button,.controls button{padding:10px 20px;border-radius:28px;border:1px solid var(--line);font-size:.92rem;font-weight:630}
 #filters [aria-pressed=true],#next{color:white;background:var(--pine)}

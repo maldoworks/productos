@@ -23,5 +23,4 @@ for (const dialog of document.querySelectorAll('dialog')) {
   dialog.querySelector('.close').onclick = () => dialog.close();
 }
 $('explain').onclick = () => $('example').showModal();
-$('privacy').onclick = () => $('notice').showModal();
 window.addEventListener('pageshow', update);
