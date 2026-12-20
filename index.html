@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro Mundo | Marcas, precios y estrategias en un minuto</title>
+<meta name="description" content="Mira los reels de Macro Mundo y prueba la calculadora de vivienda para comparar cuánto pones de tu bolsillo.">
+<meta name="theme-color" content="#fffdf7">
+<link rel="icon" href="recursos/planeta.svg">
+<link rel="stylesheet" href="portada.css">
+<script defer src="portada.js"></script>
+</head>
+<body id="inicio">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+<symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8v3H8zM8 13h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1m3.9 0h.1"/></symbol>
+<symbol id="ondas" viewBox="0 0 720 150"><path id="curva" d="M-10 110C313 -35 425 164 730 30"/><use href="#curva" y="6"/><use href="#curva" y="12"/><use href="#curva" y="18"/><use href="#curva" y="24"/></symbol>
+</svg>
+<header class="wrap top">
+ <a href="#inicio" class="brand" aria-label="Macro Mundo, inicio"><img src="recursos/macro-mundo.png" alt="Macro Mundo" width="1290" height="478"></a>
+ <span class="motto">Marcas, precios y estrategias<br> en un minuto.</span>
+ <button aria-expanded="false" aria-controls="menu" id="toggle" aria-label="Menú principal"><span></span></button>
+ <nav id="menu" aria-label="Principal">
+ <a href="#inicio" aria-current="page">Inicio</a>
+ <a href="calculadoras/vivienda/index.html">Calculadoras</a>
+ </nav>
+</header>
+<main class="wrap">
+ <section class="feature" aria-labelledby="question">
+ <div class="lead">
+ <div class="label">Calculadora de vivienda</div>
+ <h1 id="question">¿Y si un mes<br><span>no cobras alquiler?</span></h1>
+ <p>Si alquilas la casa que compras y vives en otra,<br> ¿cuánto ahorras? Mueve la barra para verlo.</p>
+ <div class="houses" aria-hidden="true"><svg viewBox="0 0 720 150" preserveAspectRatio="none"><use href="#ondas"/></svg><img src="recursos/casa.webp" alt=""><img src="recursos/edificio.webp" alt=""></div>
+ </div>
+ <div class="demo">
+  <div class="row"><button class="label" id="explain" aria-haspopup="dialog">Ejemplo hipotético <span aria-hidden="true">i</span></button><span>1 año</span></div>
+  <div class="row rent"><label for="meses">Meses sin inquilino</label><output id="count" for="meses">1 mes</output></div>
+  <div class="slider"><div class="rail"></div><input type="range" min="0" max="12" value="1" step="1" id="meses" aria-describedby="hint"></div>
+  <div class="row ends" aria-hidden="true"><span>0</span><span>12</span></div>
+  <div class="result" aria-live="polite" aria-atomic="true">
+   <h2 id="verdict">Ahorras al alquilarla</h2>
+   <div class="amount"><strong id="sum">200 €</strong> al año</div>
+  </div>
+  <p id="hint">Con los 12 meses ocupados ahorrarías 1.200 €.</p>
+  <a id="open" class="pill" href="calculadoras/vivienda/index.html?meses=1"><svg class="icon"><use href="#calc"/></svg>Usar mis cifras</a>
+ </div>
+ </section>
+ 
+ <section class="about" id="nosotros">
+  <div><div class="label">Sobre nosotros</div><h2>Macro Mundo</h2><p>Marcas, precios y estrategias en un minuto.</p></div>
+  <div><p>¿Por qué cambia el precio de lo que compras? ¿Cómo consigue una marca reducir sus costes? En Macro Mundo seguimos esas preguntas desde una tableta de chocolate hasta la compra de una casa.</p>
+  <p>Con la <a href="calculadoras/vivienda/index.html">calculadora de vivienda</a> puedes poner a prueba el ejemplo con tus propias cifras.</p></div>
+ </section>
+</main>
+<footer class="wrap"><a href="#inicio">Volver al inicio</a><button id="privacy">Privacidad y uso de la calculadora</button></footer>
+
+<dialog id="example" aria-labelledby="exampleTitle"><button class="close" aria-label="Cerrar">×</button>
+<h2 id="exampleTitle">¿Cómo sale la cuenta?</h2>
+<p>Compras la misma casa en ambos casos. Pagas 600 € de hipoteca y 100 € de mantenimiento cada mes.</p>
+<p>Si la alquilas, recibes 1.000 € netos por mes ocupado. Pagas 850 € por vivir en otra casa y 50 € en gastos extra todos los meses. Necesitas cubrir 10.800 € al año.</p>
+<p id="breakdown"></p>
+<dialog id="notice" aria-labelledby="noticeTitle"><button class="close" aria-label="Cerrar">×</button><h2 id="noticeTitle">Privacidad y cálculos</h2>
+<p>Las cifras que introduces se calculan en tu dispositivo. Esta página no las envía a un servidor ni las guarda en una cuenta. Al abrir la calculadora desde la portada, el número de meses del ejemplo aparece en la dirección.</p>
+<p>Los ejemplos comparan pagos hipotéticos y no estiman la rentabilidad total de una inversión. Introduce el alquiler después de impuestos. La calculadora no determina tus impuestos.</p>
+<p>Las fuentes se abren en sitios externos con sus propias políticas de privacidad.</p></dialog>
+</body></html>
