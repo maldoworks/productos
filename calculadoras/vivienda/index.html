@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b131c">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Prueba con tus propios números si gastarías menos viviendo en tu casa o alquilándola para vivir en otra.">
+<title>¿Vivir en tu casa o alquilarla? · Macro Mundo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b25'/%3E%3Cpath d='M9 29 32 10 55 29V53H39V35H25V53H9Z' fill='%235fe0bc'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Inter;src:url(../../recursos/inter.woff2) format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#0b131c;--panel:#131e2a;--input:#0d1722;--line:#283746;--muted:#aec0ce;--soft:#93a9b8;--font:#f6fafb;--green:#55e2bf;--sun:#ffca73;--accent:var(--green);--hue:#174b46;font:15px/1.5 Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 68% 15%,#10292e50,transparent 58%),var(--bg);color:var(--font);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;margin:0;padding:0}
+button,select,summary{cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;line-height:1.35}
+svg{display:block}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button:focus-visible,summary:focus-visible,input[type=range]:focus-visible,.currency:focus-within{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+button:disabled{opacity:.42;cursor:default}
+.wrap{width:min(1120px,91.6%);margin-inline:auto}
+header{border-bottom:1px solid #ffffff13;background:#0b131bf5}
+.top,nav,.currency,.heading,.costLabel,.subtotal,.dialogHeader,h2,summary,footer,footer span,.rowHead,.label,.control,.switch,.secondary,.hint,.mathLine{display:flex;align-items:center}
+.top,.heading,.costLabel,.subtotal,.dialogHeader,footer,.rowHead,.mathLine{justify-content:space-between}
+.top{height:78px}
+.brand{height:auto;object-fit:contain;width:140px}
+nav{gap:26px}
+.how{color:#d8e4ed;font-size:14px;min-height:44px}
+.how .icon{width:18px}
+.currency{position:relative;gap:9px;font-size:14px;font-weight:610;background:var(--panel);border:1px solid #354450;border-radius:11px;padding:9px 13px}
+.currency .icon{width:17px}
+.currency select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+select option{background:#152631}
+.intro{padding:34px 0 26px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,3.2vw,44px);line-height:1.13;font-weight:755;letter-spacing:-.043em;text-wrap:balance}
+h1 span{color:var(--green)}
+.intro p{font-size:16px;line-height:1.55;color:var(--muted);margin-top:11px;letter-spacing:-.012em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.panel,.hero{border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 38px #00000014;min-width:0;background:var(--panel)}
+.panel{padding:23px 28px 0}
+h2{font-size:21px;line-height:1.24;letter-spacing:-.03em;gap:11px;font-weight:710}
+h2 .icon{color:var(--green);width:22px;height:22px}
+.heading{gap:12px;min-height:36px}
+.reset{color:var(--muted);font-size:13px;font-weight:560;min-height:38px;gap:7px}
+.reset .icon{width:16px;height:16px}
+.rows{display:grid;gap:16px;min-width:0}
+#primary{padding:22px 0 21px;gap:18px}
+.entry{min-width:0}
+.rowHead{gap:9px;min-height:40px}
+.label{gap:6px}
+label,.costLabel{font-weight:535;font-size:15px;letter-spacing:-.012em}
+label{cursor:pointer;line-height:1.34}
+.hint{width:20px;height:24px;color:var(--soft);position:relative;flex:none}
+.hint:after{content:'';position:absolute;inset:-6px}
+.hint .icon{width:17px;height:17px}
+#threshold h3{display:flex;align-items:center;gap:6px}
+#dialogContent .example{background:#1b303a;border-radius:12px;padding:12px 15px;color:#d0e7e8}
+#dialogContent .example strong{color:var(--green)}
+.dialogHeader h2{line-height:1.25}
+dialog{overflow-wrap:anywhere}
+.control{position:relative;border-radius:10px;justify-content:flex-end;min-height:40px;line-height:1;gap:5px;text-align:right;padding:0 12px;background:var(--input);border:1px solid #334558;cursor:text;flex:none;font-variant-numeric:tabular-nums;transition:border-color .15s}
+.control input{border:0;outline:0;background:none;font-weight:665;font-size:16px;letter-spacing:-.02em;color:var(--font);width:var(--n,7ch);text-align:right;min-width:0;font-variant-numeric:tabular-nums;padding:7px 0;caret-color:var(--green)}
+.control b{font-size:14px;font-weight:535;color:#bccdd7;white-space:nowrap}
+.control:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #55e2bf1c}
+.control.invalid{border-color:#ff967d}
+.msg{font-size:12px;margin:2px 0 0;color:var(--sun)}
+input[type=range]{display:block;cursor:pointer;width:100%;height:36px;appearance:none;-webkit-appearance:none;background:transparent;margin:3px 0 0;touch-action:pan-y;--rail:linear-gradient(to right,var(--green) 0%,var(--green) var(--progress),#334457 var(--progress),#334457 100%)}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:8px;background:var(--rail)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;height:21px;margin-top:-7.5px;border-radius:50%;border:5px solid var(--green);background:#10232d;box-shadow:0 1px 5px #0006;transition:box-shadow .15s}
+input[type=range]::-moz-range-track{height:6px;border-radius:8px;background:var(--rail)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;border:5px solid var(--green);background:#10232d;box-shadow:0 1px 5px #0006}
+input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 7px #55e2bf35}
+input[type=range]:active::-moz-range-thumb{box-shadow:0 0 0 7px #55e2bf35}
+input[type=range]:disabled{opacity:.45;cursor:default}
+.fold{border-top:1px solid var(--line)}
+summary{gap:10px;min-height:63px;font-weight:570;letter-spacing:-.018em;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary>svg:first-child{color:#afc3cf;width:19px}
+.chevron{width:17px;height:17px;color:var(--muted);stroke-width:2.1;transition:transform .18s}
+details[open]>summary .chevron{transform:rotate(180deg)}
+.pill{margin-left:auto;font-size:13px;font-weight:570;color:var(--muted);white-space:nowrap}
+.expand{padding:4px 0 22px}
+.expand p,.note,.mathBody p{font-size:13px;line-height:1.5;color:var(--muted);margin-top:12px}
+.subtotal{background:#193338;padding:13px 15px;border-radius:12px;margin:10px 0;color:var(--green);font-size:14px;gap:10px}
+#shared{margin-top:16px}
+#homeDetails .expand{margin-bottom:4px}
+.output{min-width:0;display:grid;gap:16px;align-self:start;position:sticky;top:15px}
+.hero{isolation:isolate;position:relative;display:flex;align-items:center;overflow:hidden;padding:28px;min-height:207px;background:radial-gradient(ellipse at 82% 55%,#22766385,transparent 63%),linear-gradient(112deg,#103432,#103438 55%,#10252e);border-color:#2b5857;box-shadow:inset 0 1px 0 #ffffff08}
+body[data-mode="owner"]{--accent:#ffd18b;--hue:#4d4231}
+body[data-mode="tie"]{--accent:#90dafe;--hue:#174158}
+body[data-mode="owner"] .hero{background:radial-gradient(ellipse at 78% 47%,#bd88351e,transparent 56%),linear-gradient(105deg,#302b24,#273032 67%,#133538);border-color:#64543b}
+body[data-mode="tie"] .hero{background:radial-gradient(ellipse at 78% 47%,#286c87a1,transparent 56%),linear-gradient(112deg,#162d41,#112d39 70%,#102530);border-color:#29516b}
+.heroCopy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;width:55%}
+.hero h2{color:#f6fafb;font-weight:620;font-size:17px;letter-spacing:-.018em}
+.large{font-size:clamp(41px,4.1vw,56px);font-weight:760;letter-spacing:-.055em;line-height:1.12;margin:9px 0 2px;color:var(--accent);white-space:nowrap;max-width:100%}
+.byline{font-size:15px;color:#d9ebe9;font-weight:535;line-height:1.36}
+.secondary{color:#c6ddd9;font-size:14px;letter-spacing:-.01em;line-height:1.3;margin-top:16px}
+.secondary:empty{display:none}
+.landscape{position:absolute;inset:0;z-index:1;pointer-events:none}
+.art{position:absolute;right:1%;width:48%;top:50%;transform:translateY(-50%)}
+.art svg{width:100%;height:auto;display:block}
+.compare{padding-top:20px;overflow:hidden}
+.compare h2{font-size:20px}
+.switch{display:inline-flex;gap:2px;background:#0c1620;padding:4px;border-radius:11px;border:1px solid #263644}
+.switch button{font-size:13px;color:var(--muted);min-height:32px;padding:0 14px;border-radius:7px;white-space:nowrap;font-weight:580}
+.switch [aria-pressed=true]{color:var(--font);background:#2b3c4d;box-shadow:0 1px 4px #0002,inset 0 1px 0 #ffffff0d}
+.wide{display:flex;margin-bottom:16px}
+.wide button{flex:1}
+.costLabel{gap:9px;color:#e2ebf1}
+.costLabel strong{font-size:17px;line-height:1.2;color:var(--font);font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-align:right;white-space:nowrap;font-weight:690}
+.rowCompare{margin-top:21px}
+.track{height:9px;background:#2c3b4b;border-radius:9px;margin-top:9px}
+.level{border-radius:9px;height:100%;background:#7d97b0;transition:width .14s linear,background .15s}
+#barB{background:var(--green)}
+body[data-mode="owner"] #barA{background:var(--accent)}
+body[data-mode="owner"] #barB{background:#7d97b0}
+body[data-mode="tie"] .level,body[data-mode="tie"] #barB{background:var(--accent)}
+#threshold{display:flex;gap:14px;border-top:1px solid var(--line);margin-top:24px;padding:20px 0 17px}
+.scaleIcon{display:grid;place-items:center;flex:none;align-self:flex-start;border-radius:13px;background:#ffca7314;width:43px;height:43px;color:var(--sun)}
+.scaleIcon .icon{width:23px;height:23px}
+h3{font-size:16px;font-weight:660;letter-spacing:-.02em}
+.balanceCopy{min-width:0;font-size:14px;line-height:1.46;text-wrap:pretty;overflow-wrap:anywhere}
+#breakText{color:var(--muted);margin-top:5px}
+#pocket{margin-top:8px;color:#e2ebf1}
+#pocket strong{font-weight:660;color:var(--accent)}
+#breakText strong{font-weight:650;color:var(--font)}
+.linkBtn{font-size:13px;color:var(--green);text-align:left;padding-block:9px 3px;letter-spacing:-.005em}
+.linkBtn:after{content:'→';font-size:16px;line-height:1}
+#math{border-top:1px solid var(--line)}
+#math summary{min-height:51px;font-size:14px;justify-content:space-between;color:var(--muted)}
+.mathBody{padding-bottom:21px}
+.mathLine{font-size:14px;color:#ccdae5;gap:8px;padding:5px 0;align-items:flex-start}
+.mathLine b{font-weight:580;color:var(--font);text-align:right;white-space:nowrap}
+.mathLine.total{border-top:1px dashed #415566;margin-top:9px;padding-top:13px}
+.mathLine.total b{color:var(--accent)}
+footer{color:var(--soft);font-size:13px;padding:21px 2px 28px;gap:10px}
+footer span{gap:7px}
+footer .icon{width:15px;height:15px}
+.mini{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:4;border:1px solid #ffffff29;background:var(--hue);border-radius:15px;box-shadow:0 6px 26px #0007;padding:15px 13px;font-size:13px;gap:8px;text-align:left;color:#fff}
+.mini strong{margin-left:auto;color:var(--accent);font-size:15px;text-align:right;letter-spacing:-.015em}
+.mini .icon{width:17px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+dialog{background:var(--panel);border:1px solid #354758;border-radius:22px;color:var(--font);width:min(91%,490px);padding:24px 26px;box-shadow:0 12px 50px #0006;max-height:87dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#000911be;backdrop-filter:blur(4px)}
+.dialogHeader{gap:14px}
+#dialogContent{color:#c2d2df;margin-top:19px;font-size:15px;line-height:1.58}
+#dialogContent p+p{margin-top:13px}
+#dialogContent strong{color:var(--font)}
+.x{background:#293847;min-width:35px;height:35px;border-radius:50%}
+.ok{margin-top:22px;font-size:15px;background:var(--green);color:#082825;padding:12px 22px;border-radius:11px;min-height:46px;width:100%}
+@media(hover:hover){
+  .hint:hover,.how:hover,.reset:hover,#math summary:hover,.fold summary:hover .pill,.fold summary:hover .icon,.switch button:hover{color:var(--green)}
+  .linkBtn:hover{text-decoration:underline}
+  .currency:hover,.control:hover{border-color:#6c899d}
+  input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 6px #55e2bf22}
+}
+@media(min-width:941px) and (max-width:1120px){
+  .panel,.hero{padding-inline:21px}
+  .wrap{width:94%}.grid{gap:18px}
+  .costLabel,label,summary{font-size:14px}
+  .hero h2{font-size:16px}
+}
+@media(max-height:680px) and (min-width:941px){.output{position:static}}
+@media(max-width:940px){
+  .wrap{width:min(640px,92%)}
+  .top{height:68px}.brand{width:119px}
+  .intro{padding:25px 0 22px}
+  .grid{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+  .output{display:contents}
+  .hero{order:-1;min-height:188px}
+  .large{font-size:50px}
+  .art{max-width:265px}
+  .panel{border-radius:18px}
+  .compare{scroll-margin-top:12px}
+  .secondary{margin-top:12px}
+  .setup{padding-top:16px}
+  #primary{gap:13px;padding-top:12px}
+  footer{flex-direction:column-reverse;justify-content:center;gap:4px;text-align:center;padding:17px 0 25px}
+  input[type=range]{height:40px}
+  input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-9px}
+}
+@media(max-width:600px){
+  .top{height:64px}.brand{width:106px}
+  .currency{font-size:13px;gap:6px;padding:7px 10px}.currency .icon{width:15px}
+  nav{gap:16px}.how{font-size:12px;gap:5px}.how .icon{width:16px}
+  .wrap{width:calc(100% - 32px)}
+  .intro{padding:21px 1px 17px}
+  h1{font-size:clamp(28px,7.8vw,33px);line-height:1.1;letter-spacing:-.038em;max-width:400px}
+  .intro p{font-size:14px;line-height:1.46;margin-top:9px}
+  .grid{gap:13px}.hero{padding:18px;min-height:159px;border-radius:18px}
+  .hero h2{font-size:14px;font-weight:610}
+  .large{font-size:clamp(32px,9vw,44px);margin:7px 0 1px}
+  .byline{font-size:13px}.secondary{font-size:12px;margin-top:11px}
+  .art{width:48%;right:0}
+  .panel{padding:15px 18px 0}
+  .heading{gap:4px}
+  h2,.compare h2{font-size:18px;gap:8px}
+  .heading .icon{width:19px}.reset{font-size:12px;min-height:39px}
+  .reset .icon{width:14px}
+  .control{padding:0 9px;gap:3px;min-height:38px}
+  .control b{font-size:13px}
+  .label{gap:4px}
+  .costLabel,label,summary{font-size:14px}
+  .costLabel strong{font-size:15px}
+  #primary{gap:9px;padding:10px 0 11px}
+  .rows{gap:11px}
+  summary{min-height:60px;gap:8px;line-height:1.34}
+  .pill{font-size:12px}
+  .switch button{font-size:12px;padding:0 11px}
+  .wide button{font-size:13px;min-height:36px}
+  #threshold{gap:10px;padding-block:17px}
+  .scaleIcon{width:36px;height:36px;border-radius:10px}
+  .scaleIcon .icon{width:21px}
+  .balanceCopy{font-size:13px}
+  footer{font-size:12px}
+  dialog{padding:20px}
+  .hint{width:17px}
+}
+@media(max-width:380px){
+  .wrap{width:calc(100% - 22px)}.top{height:57px}.brand{width:94px}
+  .panel,.hero{padding-inline:14px}
+  nav{gap:8px}.currency{padding:6px 7px}
+  .currency .icon:first-child{display:none}
+  .how{font-size:11px}
+  .control{padding-inline:6px}
+  label,.costLabel,summary{font-size:13px}
+  .heroCopy{width:56%}
+  h2,.compare h2{font-size:16px}
+  .switch button{padding-inline:9px}
+  .hero h2{font-size:13px}
+  .art{right:-1%;width:47%}
+  .fold summary{gap:5px}
+  .fold summary .icon:first-child{display:none}
+  .costLabel{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="vivienda.css"></head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="house" viewBox="0 0 24 24"><path d="M3 10.1 12 3l9 7.1V20a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 .8 6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.65 2.45c-1.6 1-1.75 1.5-1.75 2.35m0 3.2v.1"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.4v-5M12 7.3v.2"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 4h1m3 0h1m3 0h.5M8 17.5h1m3 0h1"/></symbol>
+<symbol id="balance" viewBox="0 0 24 24"><path d="M12 3v18m-4 0h8M3 7l9-2 9 2M5.2 7l-3.5 8h7L5.2 7zm13.6 0-3.5 8h7l-3.5-8zM1.7 15c.8 3.5 6.2 3.5 7 0m6.6 0c.8 3.5 6.2 3.5 7 0"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 1 1 9 0v3M12 14v3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><path d="M13.5 14.5a6.4 6.4 0 1 0-4-4L2 18v4h4l1-1v-3h3v-1z"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+</defs></svg>
+<header><div class="wrap top">
+  <a class="brand" href="../../index.html" aria-label="Macro Mundo, volver al inicio"><img alt="Macro Mundo" src="../../recursos/macro-mundo.png" width="1290" height="478"></a>
+  <nav aria-label="Opciones de la calculadora">
+    <button class="how" id="helpBtn" aria-haspopup="dialog"><svg class="icon"><use href="#help"/></svg><span>Cómo funciona</span></button>
+    <div class="currency">
+      <svg class="icon"><use href="#globe"/></svg><span id="abbr" aria-hidden="true">EUR</span><svg class="icon chevron"><use href="#chevron"/></svg>
+      <select id="currency" aria-label="Moneda del ejemplo">
+        <option value="EUR">EUR · Euro</option>
+        <option value="USD">USD · Dólar estadounidense</option>
+        <option value="MXN">MXN · Peso mexicano</option>
+        <option value="COP">COP · Peso colombiano</option>
+        <option value="ARS">ARS · Peso argentino</option>
+        <option value="CLP">CLP · Peso chileno</option>
+        <option value="PEN">PEN · Sol peruano</option>
+        <option value="DOP">DOP · Peso dominicano</option>
+        <option value="GBP">GBP · Libra esterlina</option>
+      </select>
+    </div>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <h1>¿Comprar para vivir o <span>para alquilar?</span></h1>
+    <p>Compara la misma compra en dos escenarios. Introduce el alquiler que te queda después de impuestos.</p>
+  </div>
+  <div class="grid">
+    <section class="panel setup" aria-labelledby="dataTitle">
+      <div class="heading"><h2 id="dataTitle"><svg class="icon"><use href="#settings"/></svg>Tus datos</h2><button class="reset" id="resetBtn"><svg class="icon"><use href="#reset"/></svg>Restablecer</button></div>
+      <div id="primary" class="rows"></div>
+      <details class="fold" id="homeDetails">
+        <summary><svg class="icon"><use href="#house"/></svg><span>Hipoteca y mantenimiento</span><span id="base" class="pill"></span><svg class="icon chevron"><use href="#chevron"/></svg></summary>
+        <div class="expand">
+          <div class="switch wide" role="group" aria-label="Cómo indicar la cuota">
+            <button type="button" id="known" aria-pressed="true">Sé mi cuota</button>
+            <button type="button" id="estimate" aria-pressed="false">Calcular cuota</button>
+          </div>
+          <div id="direct" class="rows"></div>
+          <div id="mortgage" hidden>
+            <div class="rows" id="mortgageRows"></div>
+            <div class="subtotal"><span class="label">Cuota mensual estimada</span><strong id="payment"></strong></div>
+          </div>
+          <div id="shared" class="rows"></div>
+          <p>Pagas la misma hipoteca y el mismo mantenimiento en ambas opciones. Por eso, al cambiar estas cifras, cambia lo que pagas en cada una y el ahorro sigue igual.</p>
+        </div>
+      </details>
+      <details class="fold" id="timeDetails">
+        <summary><svg class="icon"><use href="#calendar"/></svg><span>Tiempo de comparación</span><span id="period" class="pill"></span><svg class="icon chevron"><use href="#chevron"/></svg></summary>
+        <div class="expand">
+          <div id="years" class="rows"></div>
+          <p>Multiplicamos la diferencia de un año por los años que elijas. Suponemos que los alquileres y los gastos se mantienen.</p>
+        </div>
+      </details>
+    </section>
+    <div class="output">
+      <section id="answer" class="hero" aria-label="Resultado estimado">
+        <div class="landscape" aria-hidden="true"><div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="mmh-base" x2=".28" y2="1">
+      <stop stop-color="#23746a"/><stop offset="1" stop-color="#0d3439"/>
+    </linearGradient>
+    <linearGradient id="mmh-turf" x2=".84" y2=".46">
+      <stop stop-color="#297668"/><stop offset=".48" stop-color="#52967a"/><stop offset="1" stop-color="#144b4c"/>
+    </linearGradient>
+    <linearGradient id="mmh-roof" x1="0" x2=".66" y1=".1" y2="1">
+      <stop stop-color="#4b8a92"/><stop offset=".25" stop-color="#2c5e70"/><stop offset=".75" stop-color="#193e50"/><stop offset="1" stop-color="#0e2c3a"/>
+    </linearGradient>
+    <linearGradient id="mmh-oak" x1=".85" y1="0" x2=".35" y2="1">
+      <stop stop-color="#613523"/><stop offset=".54" stop-color="#d28d48"/><stop offset="1" stop-color="#8d512e"/>
+    </linearGradient>
+    <linearGradient id="mmh-window" x2=".1" y2="1">
+      <stop stop-color="#ff923e"/><stop offset=".4" stop-color="#ffe29a"/><stop offset=".76" stop-color="#ffc465"/><stop offset="1" stop-color="#d66e28"/>
+    </linearGradient>
+    <linearGradient id="mmh-glass" x2=".1" y2="1">
+      <stop stop-color="#0e2833"/><stop offset=".48" stop-color="#136073"/><stop offset="1" stop-color="#379793"/>
+    </linearGradient>
+    <linearGradient id="mmh-stone" x1=".12" x2=".28" y2="1">
+      <stop stop-color="#3e7075"/><stop offset=".23" stop-color="#7eb0a7"/><stop offset=".77" stop-color="#c1d4b8"/><stop offset="1" stop-color="#749c97"/>
+    </linearGradient>
+    <linearGradient id="mmh-deck" x1=".1" x2=".5" y2="1">
+      <stop stop-color="#c48048"/><stop offset=".35" stop-color="#ffcb76"/><stop offset="1" stop-color="#a8663b"/>
+    </linearGradient>
+    <linearGradient id="mmh-pine" x1=".09" x2=".83" y2=".24">
+      <stop stop-color="#56b293"/><stop offset=".42" stop-color="#248871"/><stop offset=".8" stop-color="#116158"/><stop offset="1" stop-color="#0b4544"/>
+    </linearGradient>
+    <radialGradient id="mmh-gold">
+      <stop stop-color="#fff3ac"/><stop offset=".25" stop-color="#ffcd5f" stop-opacity=".85"/><stop offset="1" stop-color="#ff9634" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mmh-dark">
+      <stop stop-color="#001820" stop-opacity=".95"/><stop offset=".76" stop-color="#031e23" stop-opacity=".56"/><stop offset="1" stop-color="#001d23" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mmh-shrub" cx=".28" cy=".1" r=".92">
+      <stop stop-color="#a9cb74"/><stop offset=".38" stop-color="#5ca673"/><stop offset=".85" stop-color="#176357"/><stop offset="1" stop-color="#113f41"/>
+    </radialGradient>
+    <pattern id="mmh-slat" width="4.3" height="10" patternUnits="userSpaceOnUse">
+      <path d="M.8 0V10" stroke="#432615" stroke-opacity=".62" stroke-width="1.25"/>
+      <path d="M1.9 0V10" stroke="#ffdb85" stroke-opacity=".46" stroke-width=".58"/>
+    </pattern>
+    <g id="mmh-spruce">
+      <ellipse cx="9" cy="0" rx="33" ry="10" fill="url(#mmh-dark)"/>
+      <path d="M-3 -38H3L4 0Q0 3-4 0Z" fill="#513827"/>
+      <path d="M0-102Q-10-66-25-20Q-11-7 11-12L25-19Q13-58 0-102Z" fill="url(#mmh-pine)"/>
+      <path d="M-19-39L-24-20Q-18-14-11-14L-5-42Z" fill="#61b576" opacity=".27"/>
+      <path d="M-19-38Q1-24 19-38L0-85Z" fill="#002d30" opacity=".45"/>
+      <path d="M0-108Q-11-64-21-46Q-14-34 2-36Q15-36 20-42Z" fill="url(#mmh-pine)"/>
+      <path d="M-15-61Q0-45 14-58L0-93Z" fill="#003234" opacity=".58"/>
+      <path d="M0-115Q-7-81-15-65Q-2-55 16-63Z" fill="url(#mmh-pine)"/>
+      <path d="M0-115L-14-65L-9-67Z M-15-60L-21-46L-14-47Z" fill="#93dcc2" opacity=".4"/>
+    </g>
+    <g id="mmh-hedge">
+      <ellipse rx="39" ry="8" fill="url(#mmh-dark)"/>
+      <circle cx="-19" cy="-7" r="10" fill="url(#mmh-shrub)"/>
+      <circle cx="-4" cy="-13" r="15" fill="url(#mmh-shrub)"/>
+      <circle cx="13" cy="-9" r="12" fill="url(#mmh-shrub)"/>
+      <circle cx="23" cy="-5" r="7" fill="url(#mmh-shrub)"/>
+    </g>
+    <g id="mmh-lamp">
+      <ellipse rx="14" ry="6" fill="url(#mmh-gold)" opacity=".72"/>
+      <rect x="-2.6" y="-13" width="5.2" height="14" rx="1" fill="#092832"/>
+      <circle cy="-10" r="10" fill="url(#mmh-gold)" opacity=".75"/>
+      <rect x="-2" y="-12" width="4" height="4" fill="#ffefac"/>
+    </g>
+    <g id="mmh-rib" fill="none">
+      <path d="M0 0L91 108" stroke="#071d2c" stroke-width="2.2" opacity=".67"/>
+      <path d="M-1 0L90 108" stroke="#78b8b8" stroke-opacity=".57" stroke-width=".95"/>
+    </g>
+    <g id="mmh-stair">
+      <path d="M0 0L54 21.6L46 24.8L-8 3.2Z" fill="#efd4a8"/>
+      <path d="M-8 3.2L46 24.8V28.8L-8 7.2Z" fill="#7f5339"/>
+      <path d="M46 24.8L54 21.6V25.6L46 28.8Z" fill="#41636a"/>
+    </g>
+  </defs>
+  <ellipse cx="210" cy="257" rx="206" ry="83" fill="url(#mmh-dark)" opacity=".65"/>
+  <!-- Soil and lawn -->
+  <path d="M12 214H408V229L215 316L12 234Z" fill="url(#mmh-base)"/>
+  <path d="M215 302L408 214V229L215 316Z" fill="#082631"/>
+  <path d="M12 214L204 134L408 214L215 302Z" fill="url(#mmh-turf)" stroke="#57ac8d" stroke-width="1.4"/>
+  <path d="M12 214L215 296L408 214V218L215 306L12 224Z" fill="#1b6658" opacity=".5"/>
+  <ellipse cx="213" cy="213" rx="180" ry="59" fill="url(#mmh-dark)"/>
+  <use href="#mmh-spruce" transform="translate(354 188) scale(1.02)"/>
+  <use href="#mmh-spruce" transform="translate(382 206) scale(.68)"/>
+  <use href="#mmh-spruce" transform="translate(57 184) scale(.94)"/>
+  <use href="#mmh-spruce" transform="translate(94 175) scale(1.22)"/>
+  <path d="M35 220L223 296L375 224L225 202Z" fill="#082e36" opacity=".48"/>
+  <!-- Side wall -->
+  <g transform="matrix(1 -.4 0 1 227 254)">
+    <rect y="-86" width="127" height="99" fill="url(#mmh-stone)"/>
+    <rect y="-82" width="127" height="11" fill="#113543"/>
+    <rect width="128" height="13" fill="#0c333a"/>
+    <rect x="12" y="-64" width="50" height="57" fill="#102c35"/>
+    <rect x="15" y="-61" width="44" height="51" fill="url(#mmh-window)"/>
+    <path d="M19-61H26V-10H16Z M54-61H59V-10H48Z" fill="#fff1b1" opacity=".5"/>
+    <path d="M37-62V-9M13-47H61" stroke="#382f25" stroke-width="3"/>
+    <rect x="73" y="-65" width="46" height="57" fill="#102c35"/>
+    <rect x="77" y="-61" width="38" height="49" fill="url(#mmh-glass)"/>
+  </g>
+  <!-- Timber end wall and glazed double-height living room -->
+  <g transform="matrix(1 .4 0 1 67 190)">
+    <path d="M0 11V-78L80-143L160-78V11Z" fill="url(#mmh-oak)"/>
+    <path d="M0 11V-78L80-143L160-78V11Z" fill="url(#mmh-slat)"/>
+    <path d="M0-79L80-143L160-79V-61L80-125L0-61Z" fill="#40291f" opacity=".62"/>
+    <rect width="160" height="11" fill="#2a3c37"/>
+    <path d="M14-3V-77L80-129L146-77V-3Z" fill="#172a2d"/>
+    <path d="M18-74L80-123L142-74V-70H18Z" fill="url(#mmh-window)"/>
+    <path d="M23-73L80-120L137-73H128L80-110L31-73Z" fill="#a24e23" opacity=".65"/>
+    <path d="M44-69V-95M80-69V-125M113-69V-98" stroke="#422d21" stroke-width="4"/>
+    <rect x="18" y="-65" width="79" height="61" fill="url(#mmh-window)"/>
+    <path d="M18-65H31L27-5H18Z M86-65H97V-4H90Z" fill="#fff6c1" opacity=".65"/>
+    <path d="M24-65L21-5M91-65L94-5" stroke="#ce823d" stroke-width="2.4" opacity=".48"/>
+    <path d="M27-10V-27Q29-32 33-32H75Q78-32 78-27V-10Z" fill="#be6e30"/>
+    <rect x="22" y="-21" width="61" height="16" rx="4" fill="#91522b"/>
+    <path d="M50-64V-50" stroke="#693923" stroke-width="1.6"/>
+    <circle cx="50" cy="-47" r="17" fill="url(#mmh-gold)"/>
+    <path d="M41-45Q50-60 59-45Z" fill="#482c1e"/>
+    <path d="M44-67V-2M70-67V-2" stroke="#182628" stroke-width="4.3"/>
+    <rect x="101" y="-65" width="45" height="65" fill="#6c3e28"/>
+    <rect x="104" y="-63" width="39" height="63" fill="url(#mmh-slat)"/>
+    <rect x="109" y="-59" width="8" height="52" fill="url(#mmh-window)"/>
+    <rect x="136" y="-37" width="2.7" height="19" fill="#ffe5a2"/>
+    <rect x="152" y="-54" width="5" height="13" rx="1" fill="#16292c"/>
+    <ellipse cx="154.5" cy="-42" rx="13" ry="26" fill="url(#mmh-gold)" opacity=".85"/>
+    <rect x="152" y="-47" width="5" height="6" fill="#fff8d0"/>
+    <path d="M0 2H160" stroke="#593729" stroke-width="4"/>
+  </g>
+  <!-- Folded metal roof with standing seams -->
+  <path d="M45 113L186 56L281 18L139 75Z" fill="#69afb0"/>
+  <path d="M139 75L281 18L372 126L230 183Z" fill="url(#mmh-roof)"/>
+  <g transform="translate(144 73)">
+    <use href="#mmh-rib"/><use href="#mmh-rib" x="14" y="-5.6"/><use href="#mmh-rib" x="28" y="-11.2"/>
+    <use href="#mmh-rib" x="42" y="-16.8"/><use href="#mmh-rib" x="56" y="-22.4"/><use href="#mmh-rib" x="70" y="-28"/>
+    <use href="#mmh-rib" x="84" y="-33.6"/><use href="#mmh-rib" x="98" y="-39.2"/><use href="#mmh-rib" x="112" y="-44.8"/>
+    <use href="#mmh-rib" x="126" y="-50.4"/>
+  </g>
+  <path d="M230 183L372 126V136L230 193Z" fill="#081f2c"/>
+  <path d="M45 113L139 75L230 183V193L139 86L45 124Z" fill="#1a343e"/>
+  <path d="M45 113L139 75L230 183L372 126M139 75L281 18L372 126" fill="none" stroke="#86c7c7" stroke-width="2"/>
+  <path d="M48 124L139 87L225 189" fill="none" stroke="#e9b56c" stroke-width="2.3"/>
+  <path d="M277 66V33L294 27V60Z" fill="#132d38"/>
+  <path d="M277 66L261 47V27L277 33Z" fill="#37606a"/>
+  <path d="M259 27L277 20L296 27L277 34Z" fill="#6ea4a9"/>
+  <path d="M265 27L277 23L289 27L277 31Z" fill="#0a2835"/>
+  <!-- Low contemporary extension -->
+  <path d="M270 236V161L302 174V249Z" fill="#e1d8b8"/>
+  <path d="M302 249V174L387 140V215Z" fill="url(#mmh-stone)"/>
+  <g transform="matrix(1 -.4 0 1 302 249)">
+    <rect x="6" y="-65" width="72" height="65" fill="#0a2832"/>
+    <rect x="10" y="-62" width="64" height="56" fill="url(#mmh-window)"/>
+    <path d="M10-61H24L19-6H10Z M65-61H74V-6H65Z" fill="#fff1b4" opacity=".66"/>
+    <path d="M10-17H62V-25H74V-6H10Z" fill="#b35927" opacity=".85"/>
+    <path d="M31-65V-3M53-65V-3M8-45H76" stroke="#192e32" stroke-width="3.9"/>
+    <rect width="85" height="6" fill="#28474a"/>
+  </g>
+  <path d="M263 161V150L302 166V177Z" fill="#143a44"/>
+  <path d="M302 177V166L394 129V140Z" fill="#081d29"/>
+  <path d="M263 150L354 114L394 129L302 166Z" fill="#41727c" stroke="#92c5bb" stroke-width="1.7"/>
+  <path d="M275 150L354 119L383 129L303 161Z" fill="#153946"/>
+  <!-- Entry deck, steps, ground light -->
+  <path d="M67 189L227 253L205 262L45 198Z" fill="url(#mmh-deck)"/>
+  <path d="M45 198L205 262V275L45 211Z" fill="#66452d"/>
+  <path d="M205 262L227 253V266L205 275Z" fill="#223e3d"/>
+  <path d="M45 198L205 262" stroke="#ffd798" stroke-width="2"/>
+  <ellipse cx="130" cy="233" rx="74" ry="19" transform="rotate(22 130 233)" fill="url(#mmh-gold)" opacity=".48"/>
+  <g transform="translate(138 235)">
+    <use href="#mmh-stair"/><use href="#mmh-stair" x="-8" y="7.2"/><use href="#mmh-stair" x="-16" y="14.4"/>
+  </g>
+  <use href="#mmh-hedge" transform="translate(81 228) scale(1.08)"/>
+  <use href="#mmh-hedge" transform="translate(113 241) scale(.64)"/>
+  <use href="#mmh-spruce" transform="translate(40 218) scale(.86)"/>
+  <use href="#mmh-hedge" transform="translate(42 226) scale(.62)"/>
+  <use href="#mmh-hedge" transform="translate(302 255) scale(1.1)"/>
+  <use href="#mmh-hedge" transform="translate(258 269) scale(.91)"/>
+  <use href="#mmh-spruce" transform="translate(259 258) scale(.66)"/>
+  <use href="#mmh-spruce" transform="translate(282 244) scale(.48)"/>
+  <use href="#mmh-hedge" transform="translate(224 279) scale(.8)"/>
+  <use href="#mmh-hedge" transform="translate(362 231) scale(.69)"/>
+  <use href="#mmh-lamp" x="114" y="251"/>
+  <use href="#mmh-lamp" x="184" y="276"/>
+  <use href="#mmh-lamp" x="332" y="240"/>
+</svg>
+</div></div>
+        <div class="heroCopy">
+          <h2 id="winner">Ahorras al alquilarla</h2>
+          <div class="large" id="gain"></div>
+          <div class="byline" id="gainUnit"></div>
+          <div class="secondary" id="average"></div>
+        </div>
+      </section>
+      <section class="panel compare" id="costs" aria-labelledby="payTitle">
+        <div class="heading">
+          <h2 id="payTitle">De tu bolsillo</h2>
+          <div class="switch" role="group" aria-label="Periodo de los costes">
+            <button id="monthly" aria-pressed="true">Al mes</button>
+            <button id="annual" aria-pressed="false">Al año</button>
+          </div>
+        </div>
+        <div class="rowCompare" id="owner">
+          <div class="costLabel"><span>Vivir en tu casa</span><strong id="aCost"></strong></div>
+          <div class="track" aria-hidden="true"><div class="level" id="barA"></div></div>
+        </div>
+        <div class="rowCompare" id="tenant">
+          <div class="costLabel"><span>Alquilarla y vivir en otra</span><strong id="bCost"></strong></div>
+          <div class="track" aria-hidden="true"><div class="level" id="barB"></div></div>
+        </div>
+        <p id="costNote" class="note" hidden></p>
+        <div id="threshold">
+          <div class="scaleIcon"><svg class="icon"><use href="#balance"/></svg></div>
+          <div class="balanceCopy">
+            <h3>Punto de equilibrio</h3>
+            <p id="breakText"></p>
+            <p id="pocket"></p>
+            <button id="testBalance" class="linkBtn" hidden></button>
+          </div>
+        </div>
+        <details id="math"><summary>Ver las cuentas<svg class="icon chevron"><use href="#chevron"/></svg></summary>
+          <div class="mathBody" id="mathContent"></div>
+        </details>
+      </section>
+    </div>
+  </div>
+  <footer>
+    <span>Ejemplo orientativo con alquiler neto.</span>
+    <span><svg class="icon"><use href="#lock"/></svg>Tus datos se quedan en tu dispositivo.</span>
+  </footer><div class="retorno"><a href="../../index.html">Volver a Macro Mundo</a></div>
+</main>
+<button class="mini" id="mini" hidden aria-label="Ver resultado completo"><span id="miniLabel"></span><strong id="miniNumber"></strong><svg class="icon"><use href="#arrow"/></svg></button>
+<div class="sr" id="announcer" aria-live="polite" aria-atomic="true"></div>
+<dialog id="dialog" aria-labelledby="dialogTitle" aria-describedby="dialogContent">
+  <div class="dialogHeader"><h2 id="dialogTitle"></h2><button class="x" id="exit" aria-label="Cerrar"><svg class="icon"><use href="#close"/></svg></button></div>
+  <div id="dialogContent"></div>
+  <button class="ok" id="ok">Entendido</button>
+</dialog>
+<script src="calculo.js"></script>
+</body></html>
